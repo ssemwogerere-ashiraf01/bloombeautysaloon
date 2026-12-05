@@ -878,3 +878,264 @@ ul {
     width: 22px;
     height: 22px;
 }
+
+/* ========================================
+   LIVELINESS & ANIMATIONS (pure CSS)
+   ======================================== */
+
+/* Smooth entrance for hero */
+.hero-content {
+    animation: fadeUp 1s ease-out both;
+}
+
+.hero h1 {
+    animation: fadeUp 0.9s ease-out 0.15s both;
+}
+
+.hero-subtitle {
+    animation: fadeUp 0.9s ease-out 0.3s both;
+}
+
+.hero-buttons {
+    animation: fadeUp 0.9s ease-out 0.45s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Soft floating particles / sparkles in hero */
+.hero::before,
+.hero::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.1rem;
+    animation: sparkle 3.5s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: 22%;
+    left: 12%;
+    animation-delay: 0s;
+}
+
+.hero::after {
+    top: 55%;
+    right: 15%;
+    font-size: 0.85rem;
+    animation-delay: 1.4s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Feature & service cards – lift + glow on hover */
+.feature-card,
+.service-card,
+.advantage-card,
+.team-card,
+.gallery-item {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.feature-card:hover,
+.service-card:hover,
+.advantage-card:hover,
+.team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(194, 24, 91, 0.18);
+}
+
+.gallery-item:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(194, 24, 91, 0.2);
+}
+
+.gallery-item img {
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Button micro-interactions */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.35);
+}
+
+/* WhatsApp floating ring pulse */
+.whatsapp-float {
+    animation: waPulse 2.4s ease infinite;
+}
+
+.whatsapp-float::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.55);
+    animation: waRing 2.4s ease infinite;
+}
+
+@keyframes waPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+@keyframes waRing {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Scroll-reveal base state */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger helpers */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Marquee / scrolling services strip */
+.marquee-section {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track span {
+    display: inline-block;
+    padding: 0 2rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+}
+
+.marquee-track span::after {
+    content: " ✦ ";
+    opacity: 0.7;
+    margin-left: 2rem;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Page hero subtle animation */
+.page-hero h1 {
+    animation: fadeUp 0.8s ease-out both;
+}
+
+.page-hero p {
+    animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+/* Estimator checkboxes – soft highlight */
+.checkbox-label {
+    transition: background 0.25s ease, padding-left 0.25s ease;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+.checkbox-label:hover {
+    background: rgba(194, 24, 91, 0.06);
+}
+
+.checkbox-label input:checked + span {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Total amount pop */
+.total-amount {
+    transition: transform 0.3s ease;
+}
+
+.total-amount.updated {
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+/* Header subtle shadow on scroll (added via JS class) */
+.main-header.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Nav link underline animation */
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+    width: 100%;
+}
+
+.main-nav a.active::after {
+    /* already defined earlier – keep both */
+}

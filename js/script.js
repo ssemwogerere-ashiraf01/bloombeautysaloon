@@ -136,4 +136,69 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
+
+    // ========================================
+    // 5. Scroll Reveal (Intersection Observer)
+    // ========================================
+    const revealElements = document.querySelectorAll(".reveal, .feature-card, .service-card, .advantage-card, .team-card, .gallery-item, .section-title");
+    revealElements.forEach(function (el, index) {
+        if (!el.classList.contains("reveal")) {
+            el.classList.add("reveal");
+        }
+        // Stagger a little
+        if (index % 4 === 1) el.classList.add("reveal-delay-1");
+        if (index % 4 === 2) el.classList.add("reveal-delay-2");
+        if (index % 4 === 3) el.classList.add("reveal-delay-3");
+    });
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+            observer.observe(el);
+        });
+    } else {
+        // Fallback: show everything
+        document.querySelectorAll(".reveal").forEach(function (el) {
+            el.classList.add("visible");
+        });
+    }
+
+    // ========================================
+    // 6. Header shadow on scroll
+    // ========================================
+    const header = document.querySelector(".main-header");
+    if (header) {
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 40) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+    }
+
+    // ========================================
+    // 7. Estimator total "pop" animation
+    // ========================================
+    const totalEl = document.getElementById("totalAmount");
+    if (totalEl) {
+        const serviceChecks2 = document.querySelectorAll(".service-check");
+        serviceChecks2.forEach(function (cb) {
+            cb.addEventListener("change", function () {
+                totalEl.classList.remove("updated");
+                void totalEl.offsetWidth; // reflow
+                totalEl.classList.add("updated");
+            });
+        });
+    }
+
 });
