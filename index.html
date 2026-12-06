@@ -40,20 +40,65 @@
                     <li><a href="services.html">Services</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li class="theme-control">
+                        <label for="themeMode">Theme</label>
+                        <select id="themeMode" class="theme-select" aria-label="Color theme">
+                            <option value="system">System</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section - Super Dynamic -->
     <section class="hero">
         <div class="hero-overlay"></div>
+        <div class="hero-particles" aria-hidden="true"></div>
         <div class="container hero-content">
+            <p class="hero-tagline">Your Beauty, Our Priority</p>
             <h1>Where Every Woman <span>Blossoms</span></h1>
             <p class="hero-subtitle">Hair · Nails · Makeup · Cosmetics  —  for the modern Ugandan woman</p>
             <div class="hero-buttons">
                 <a href="services.html" class="btn btn-primary">View Our Services</a>
                 <a href="contact.html" class="btn btn-outline">Book Appointment</a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Dynamic Glamour Banner -->
+    <section class="glamour-banner">
+        <div class="glamour-banner-inner">
+            <img src="images/banner-glamour.jpg" alt="Bloom Beauty Salon & Cosmetics - Look Good, Feel Great, Be Confident. Services in Nkozi Town, Mpigi District" class="glamour-img" loading="eager">
+            <div class="glamour-overlay">
+                <div class="glamour-text">
+                    <h2>Bloom Beauty Salon &amp; Cosmetics</h2>
+                    <p>Look Good · Feel Great · Be Confident</p>
+                    <a href="contact.html" class="btn btn-primary">Visit Us Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Video - loads & plays on page load -->
+    <section class="promo-video-section">
+        <div class="container">
+            <p class="wins-label">Watch Bloom in action</p>
+            <h2 class="section-title">Experience the Bloom Difference</h2>
+            <div class="video-wrapper">
+                <video id="promoVideo" class="promo-video" autoplay muted loop playsinline preload="auto" poster="images/banner-glamour.jpg">
+                    <source src="videos/bloom-promo-h264.mp4" type="video/mp4">
+                    <track kind="captions" src="videos/bloom-promo-captions.vtt" srclang="en" label="English" default>
+                    Your browser does not support the video tag.
+                </video>
+                <button type="button" class="video-unmute-btn" id="unmuteBtn" aria-label="Unmute video">
+                    🔊 Tap for sound
+                </button>
             </div>
         </div>
     </section>
@@ -169,24 +214,102 @@
             <p class="section-intro">Every one of these started with a consultation and a warm welcome.</p>
             <div class="wins-grid">
                 <div class="win-card">
-                    <span class="win-emoji">✨</span>
+                    <div class="win-img-wrap">
+                        <img src="images/hair-braids.jpg" alt="First knotless braids at Bloom Beauty Salon" class="win-img" loading="lazy">
+                    </div>
                     <p class="win-title">First knotless braids</p>
                     <p class="win-note">“I finally feel confident on campus.”</p>
                 </div>
                 <div class="win-card">
-                    <span class="win-emoji">💍</span>
+                    <div class="win-img-wrap">
+                        <img src="images/makeup-application.jpg" alt="Bridal makeup and soft glam for wedding day" class="win-img" loading="lazy">
+                    </div>
                     <p class="win-title">Her wedding day</p>
                     <p class="win-note">Bridal makeup & soft glam for the whole party.</p>
                 </div>
                 <div class="win-card">
-                    <span class="win-emoji">💇‍♀️</span>
+                    <div class="win-img-wrap">
+                        <img src="images/african-beauty.jpg" alt="Big chop protective style transformation" class="win-img" loading="lazy">
+                    </div>
                     <p class="win-title">Big chop → new me</p>
                     <p class="win-note">Protective style that let her natural hair thrive.</p>
                 </div>
                 <div class="win-card">
-                    <span class="win-emoji">💅</span>
+                    <div class="win-img-wrap">
+                        <img src="images/nails-manicure.jpg" alt="Long-lasting gel nail art at Bloom" class="win-img" loading="lazy">
+                    </div>
                     <p class="win-title">Nail art that lasted</p>
                     <p class="win-note">Gel set that survived exams and celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section - Dynamic Accordion -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-intro">Quick answers to common questions from our clients.</p>
+
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Do I need to book an appointment in advance?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we recommend booking ahead so we can reserve enough time for your service. You can book by phone, WhatsApp (+256 700 142 073), or through the contact form on this website. Walk-ins are welcome when we have open slots.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>How long do knotless braids usually take?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Knotless braids typically take 4–6 hours depending on the length, size and design you choose. We will give you a clearer time estimate when you book.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>What payment methods do you accept?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept cash and mobile money (MTN and Airtel). Please confirm the full price before we start so there are no surprises.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Do you work on natural hair and relaxed hair?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Our stylists are experienced with natural, relaxed and transitioned hair. We recommend styles that protect your hair health while still looking stylish.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Where exactly are you located?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We are in Nkozi Trading Centre / Nkozi Town, Mpigi District, near Uganda Martyrs University. Call or WhatsApp us if you need directions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Can I bring a photo of the style I want?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. Bringing a photo helps us understand exactly what you want. You can also send a picture on WhatsApp before your appointment.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -241,6 +364,14 @@
             <path d="M16.004 0C7.18 0 0 7.18 0 16.004c0 2.824.74 5.586 2.146 8.02L.07 31.33l7.48-1.96A15.94 15.94 0 0016.004 32C24.82 32 32 24.82 32 16.004 32 7.18 24.82 0 16.004 0zm0 29.24a13.2 13.2 0 01-6.73-1.84l-.48-.29-4.98 1.3 1.33-4.85-.31-.5a13.2 13.2 0 01-2.02-7.07c0-7.3 5.94-13.24 13.24-13.24s13.24 5.94 13.24 13.24-5.94 13.24-13.24 13.24zm7.27-9.9c-.4-.2-2.36-1.16-2.73-1.3-.36-.13-.63-.2-.9.2-.26.4-1.02 1.3-1.25 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.98-1.18-1.05-1.98-2.35-2.21-2.75-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.7.2-.23.26-.4.4-.66.13-.27.07-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.77-.65-.67-.9-.68h-.77c-.26 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32s1.43 3.85 1.63 4.12c.2.27 2.82 4.3 6.83 6.03 4.01 1.73 4.01 1.15 4.73 1.08.72-.07 2.36-.96 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.27-.76-.46z"/>
         </svg>
     </a>
+
+    <!-- Super Dynamic Scroll-Up Arrow -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <span class="scroll-top-pulse"></span>
+    </button>
 
 </body>
 </html>

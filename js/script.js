@@ -21,6 +21,32 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    const themeModeSelect = document.getElementById("themeMode");
+    const themeModes = ["system", "light", "dark"];
+
+    if (themeModeSelect) {
+        const savedThemeMode = window.localStorage.getItem("bloom-theme-mode");
+        const initialThemeMode = themeModes.includes(savedThemeMode) ? savedThemeMode : "system";
+
+        themeModeSelect.value = initialThemeMode;
+
+        const applyTheme = function (mode) {
+            if (mode === "system") {
+                document.documentElement.removeAttribute("data-theme");
+            } else {
+                document.documentElement.setAttribute("data-theme", mode);
+            }
+        };
+
+        applyTheme(initialThemeMode);
+
+        themeModeSelect.addEventListener("change", function () {
+            const selectedThemeMode = themeModeSelect.value;
+            applyTheme(selectedThemeMode);
+            window.localStorage.setItem("bloom-theme-mode", selectedThemeMode);
+        });
+    }
+
     // ========================================
     // 2. Service Cost Estimator (Signature Feature)
     // Uses: variables, functions, if/else, DOM changes
@@ -199,6 +225,95 @@ document.addEventListener("DOMContentLoaded", function () {
                 totalEl.classList.add("updated");
             });
         });
+    }
+
+
+
+    // ========================================
+    // 8. FAQ Accordion (dynamic open/close)
+    // Uses: variables, functions, if/else, DOM changes
+    // ========================================
+    const faqQuestions = document.querySelectorAll(".faq-question");
+
+    if (faqQuestions.length > 0) {
+        faqQuestions.forEach(function (button) {
+            button.addEventListener("click", function () {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains("active");
+
+                // Close all FAQ items first
+                document.querySelectorAll(".faq-item").forEach(function (faq) {
+                    faq.classList.remove("active");
+                    const btn = faq.querySelector(".faq-question");
+                    if (btn) {
+                        btn.setAttribute("aria-expanded", "false");
+                    }
+                });
+
+                // If it was closed, open it
+                if (!isOpen) {
+                    item.classList.add("active");
+                    button.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+    }
+
+    // ========================================
+    // 9. Super Dynamic Scroll-to-Top Button
+    // ========================================
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    if (scrollTopBtn) {
+        window.addEventListener("scroll", function () {
+            if (window.pageYOffset > 420) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
+        });
+
+        scrollTopBtn.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // ========================================
+    // 10. Promo Video - ensure plays on load + unmute toggle
+    // ========================================
+    const promoVideo = document.getElementById("promoVideo");
+    const unmuteBtn = document.getElementById("unmuteBtn");
+
+    if (promoVideo) {
+        // Force play as soon as possible (muted autoplay is allowed by browsers)
+        const tryPlay = function () {
+            const playPromise = promoVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function () {
+                    // Autoplay blocked – user interaction required; keep muted ready
+                });
+            }
+        };
+
+        // Try immediately and again after a short delay / when data is ready
+        tryPlay();
+        promoVideo.addEventListener("loadeddata", tryPlay);
+        promoVideo.addEventListener("canplay", tryPlay);
+
+        if (unmuteBtn) {
+            unmuteBtn.addEventListener("click", function () {
+                if (promoVideo.muted) {
+                    promoVideo.muted = false;
+                    unmuteBtn.textContent = "🔇 Mute";
+                } else {
+                    promoVideo.muted = true;
+                    unmuteBtn.textContent = "🔊 Tap for sound";
+                }
+            });
+        }
     }
 
 });
